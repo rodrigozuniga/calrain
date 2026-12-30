@@ -1,0 +1,3 @@
+<svg viewBox="0 0 48 48" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="rain"><style>.i-pale { fill: #e6f0fc; stroke: #0f3f91; } .i-water { fill: #2a78d6; stroke: none; } .i-blue { fill: #1554c0; stroke: none; }
+.i-snow { fill: #fff; stroke: none; } .i-line { fill: none; stroke: #0f3f91; } .i-wave { fill: none; stroke: #fff; stroke-opacity: .7; } .i-flake { fill: none; stroke: #2a78d6; }</style><path class="i-pale" d="M14 27.5a8.2 8.2 0 0 1-.6-16.4A11.2 11.2 0 0 1 34.8 12 7.9 7.9 0 0 1 35 27.5Z"/>
+<path class="i-water" d="M14 32.5s-4 4.9-4 7.6a4 4 0 0 0 8 0c0-2.7-4-7.6-4-7.6ZM24.5 35.5s-4 4.9-4 7.6a4 4 0 0 0 8 0c0-2.7-4-7.6-4-7.6ZM35 32.5s-4 4.9-4 7.6a4 4 0 0 0 8 0c0-2.7-4-7.6-4-7.6Z"/></svg>

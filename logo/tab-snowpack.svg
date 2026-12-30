@@ -1,0 +1,6 @@
+<svg viewBox="0 0 48 48" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="snowpack"><style>.i-pale { fill: #e6f0fc; stroke: #0f3f91; } .i-water { fill: #2a78d6; stroke: none; } .i-blue { fill: #1554c0; stroke: none; }
+.i-snow { fill: #fff; stroke: none; } .i-line { fill: none; stroke: #0f3f91; } .i-wave { fill: none; stroke: #fff; stroke-opacity: .7; } .i-flake { fill: none; stroke: #2a78d6; }</style><path class="i-water" d="M22 42 34 21l12 21Z"/>
+<path class="i-blue" d="M2.5 42 18 13.5 33.5 42Z"/>
+<path class="i-snow" d="M18 13.5 9.8 28.6l4.4 3.2 3.8-3.6 3.8 3.6 4.4-3.2Z"/>
+<path class="i-line" d="M2.5 42 18 13.5 33.5 42M27.8 31.8 34 21l12 21H2.5"/>
+<path class="i-flake" d="M37 3.5v11M32.2 6.250l9.6 5.5M41.8 6.250l-9.6 5.5"/></svg>

@@ -1,0 +1,5 @@
+<svg viewBox="0 0 48 48" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="reservoirs"><style>.i-pale { fill: #e6f0fc; stroke: #0f3f91; } .i-water { fill: #2a78d6; stroke: none; } .i-blue { fill: #1554c0; stroke: none; }
+.i-snow { fill: #fff; stroke: none; } .i-line { fill: none; stroke: #0f3f91; } .i-wave { fill: none; stroke: #fff; stroke-opacity: .7; } .i-flake { fill: none; stroke: #2a78d6; }</style><path class="i-water" d="M3 18.5q3-2.6 6 0t6 0 6 0 6 0V42H3Z"/>
+<path class="i-wave" d="M4 27q2.9-2.2 5.7 0t5.7 0 5.7 0 5.7 0"/>
+<path class="i-pale" d="M27 8h7.5L44 42H27Z"/>
+<path class="i-line" d="M2.5 42H46"/></svg>

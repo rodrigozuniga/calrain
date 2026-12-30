@@ -1,0 +1,71 @@
+name: Refresh calrain
+
+on:
+  schedule: # same times as the Claude version, Pacific time all year
+    - cron: "17 5 * * *"
+      timezone: "America/Los_Angeles"
+    - cron: "37 19 * * *"
+      timezone: "America/Los_Angeles"
+    - cron: "8 20 * * *"
+      timezone: "America/Los_Angeles"
+  workflow_dispatch: # the "Run workflow" button
+  push:
+    branches: [main] # put page edits online too
+
+permissions:
+  contents: write # save the new data
+  pages: write # update the website
+  id-token: write
+
+concurrency:
+  group: calrain # one run at a time
+
+env:
+  TZ: America/Los_Angeles # the scripts use today's date in California
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        if: github.event_name != 'push'
+        with:
+          python-version: "3.13"
+
+      - name: Get fresh data
+        id: data
+        if: github.event_name != 'push'
+        run: |
+          pip install --quiet pandas lxml
+          mkdir -p "$RUNNER_TEMP/work" && cp scripts/* "$RUNNER_TEMP/work/" && cd "$RUNNER_TEMP/work"
+          for s in rain snow res; do # if one source is down, keep its last good data and carry on
+            python "${s}_update.py" || { echo "::error::${s}_update.py failed; kept its last good data"; echo "failed=yes" >> "$GITHUB_OUTPUT"; }
+          done
+          find out -name "*.json" -exec cp {} "$GITHUB_WORKSPACE/data/" \;
+
+      - name: Save it to the repository
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || { git commit -m "Refresh data, $(date '+%b %-d %-I:%M %p')"; git pull --rebase; git push; }
+
+      - name: Collect the website files
+        run: mkdir _site && cp -r index.html data img logo _site/
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v5
+        id: deploy
+
+      - name: Report a failed source # turns the run red, so GitHub emails you
+        if: steps.data.outputs.failed == 'yes'
+        run: exit 1
